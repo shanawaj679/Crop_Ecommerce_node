@@ -1,0 +1,17 @@
+
+{
+  "name": "crop_ecommerce_node",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "rootfile/rootbackend.js",
+  "scripts": {
+    "start": "node rootfile/rootbackend.js",
+    "dev": "node --watch rootfile/rootbackend.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0"
+  }
+}
