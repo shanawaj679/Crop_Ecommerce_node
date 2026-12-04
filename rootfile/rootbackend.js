@@ -9,7 +9,7 @@ app.use(express.json());
 app.use(cors({
     origin: [
         "http://localhost:5173",
-        "https://6b0fd87263cc3334e7064b73--soil2sell.netlify.app"
+        "https://soil2sell.netlify.app"
     ],
     credentials: true
 }));
