@@ -2,9 +2,7 @@ import mysql2 from "mysql2/promise";
 import dotenv from "dotenv"
 dotenv.config();
 
-if (!process.env.host) {
-  throw new Error("Missing required environment variable: DB_HOST");
-}
+
 
 const pool = mysql2.createPool({
   host: process.env.host || "gateway01.ap-northeast-1.prod.aws.tidbcloud.com",
