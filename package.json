@@ -1,4 +1,3 @@
-
 {
   "name": "crop_ecommerce_node",
   "version": "1.0.0",
@@ -10,6 +9,7 @@
     "dev": "node --watch rootfile/rootbackend.js"
   },
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "express": "^5.1.0"
