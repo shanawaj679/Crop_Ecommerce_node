@@ -49,6 +49,10 @@ console.log("JWT secret exists:", !!process.env.jwtsecret);
                  secure: true,
                   maxAge: 7 * 24 * 60 * 60 * 1000,
             });
+            console.log(
+    "COOKIE HEADER:",
+    res.getHeader("Set-Cookie")
+);
 
             console.log("Cookie instruction executed");
 
