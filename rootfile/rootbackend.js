@@ -19,7 +19,7 @@ app.post("/api/register", async (req, res) => {
         const {name,email,password,confirmpassword,role} = req.body || {};
 
         if (!name || !email || !password || !confirmpassword || !role) {
-            return res.status(400).json({
+            return res.status(400).json(name,email,password,confirmpassword,role,{
                 message: "Please fill all the information"
             });
         }
