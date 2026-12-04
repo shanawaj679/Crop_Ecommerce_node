@@ -22,7 +22,7 @@ import register from "../router/register/register_router.js"
 app.use("/api",register)
 
 
-
+const PORT = 3000;
 
 app.listen(PORT, "0.0.0.0", () => {
     console.log(`Backend running on port ${PORT}`);
