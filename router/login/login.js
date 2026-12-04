@@ -1,16 +1,17 @@
-import express from "express"
+import express from "express";
+import rateLimit from "express-rate-limit";
+import login_controller from "../../controller/login/login.js";
 
-import login_controller from "../../controller/login/login.js" 
+const router = express.Router();
 
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  limit:10, // max 15 login attempts per window per IP
+  limit: 10, // max 10 login attempts per window per IP
   standardHeaders: "draft-8",
   legacyHeaders: false,
   message: { message: "Too many login attempts, please try again after 15 minutes" },
 });
 
-const router = express.Router();
-router.post("/login_controller",loginLimiter,login_controller);
+router.post("/login", loginLimiter, login_controller);
 
-export default router
+export default router;
