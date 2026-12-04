@@ -40,12 +40,17 @@ async function Login(req,res){
             {expiresIn:"1d"}
          );
 
+         console.log("JWT generated:", !!token);
+console.log("JWT secret exists:", !!process.env.jwtsecret);
+
              res.cookie("token", token, {
                  httpOnly: true,
                  sameSite: "none",
                  secure: true,
                   maxAge: 7 * 24 * 60 * 60 * 1000,
             });
+
+            console.log("Cookie instruction executed");
 
             return res.status(200).json({message:"login successfull"});
 
