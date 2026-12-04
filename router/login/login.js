@@ -1,7 +1,6 @@
 import express from "express"
 
 import login_controller from "../../controller/login/login.js" 
-import rate_limit from "express-rate-limit"
 
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
@@ -12,6 +11,6 @@ const loginLimiter = rateLimit({
 });
 
 const router = express.Router();
-router.post("/login",loginLimiter,login_controller);
+router.post("/login_controller",loginLimiter,login_controller);
 
 export default router
