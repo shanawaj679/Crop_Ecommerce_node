@@ -15,10 +15,7 @@ const pool = mysql2.createPool({
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
-  ssl:
-    process.env.DB_SSL === "false"
-      ? undefined
-      : { minVersion: "TLSv1.2", rejectUnauthorized: true }
+ 
 });
 
 export default pool;
