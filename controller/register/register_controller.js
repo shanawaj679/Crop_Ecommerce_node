@@ -1,4 +1,4 @@
-import pool from "../../config/db/db"
+import pool from "../../config/db/db.js"
 import bcrypt from "bcryptjs"
 async function Register_Controller(req,res){
 try{

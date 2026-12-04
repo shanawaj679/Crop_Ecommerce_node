@@ -15,7 +15,7 @@ app.use(cors({
 }));
 
 
-import register from "../router/register/register_router"
+import register from "../router/register/register_router.js"
 
 
 
