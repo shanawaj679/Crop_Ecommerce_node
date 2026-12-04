@@ -3,6 +3,7 @@ import bcrypt from "bcryptjs"
 async function Register_Controller(req,res){
 try{
 const {name,email,password,confirmpassword,role}=req.body;
+console.log(name,email,password,confirmpassword,role);
 if(!name || !email || !password || !confirmpassword || !role){
     return res.status(400).json({message:"please fill all the details"})
 }
