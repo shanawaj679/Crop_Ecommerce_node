@@ -16,7 +16,7 @@ app.use(cors({
 
 app.post("/api/register", async (req, res) => {
     try {
-        const { name, email, password, confirmpassword, role } = req.body;
+        const {name,email,password,confirmpassword,role} = req.body || {};
 
         if (!name || !email || !password || !confirmpassword || !role) {
             return res.status(400).json({
