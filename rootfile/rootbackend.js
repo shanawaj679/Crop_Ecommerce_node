@@ -6,6 +6,7 @@ import cookieParser from "cookie-parser"
 const app = express();
 
 app.use(express.json());
+app.use(cookieParser())
 
 app.use(cors({
     origin: [
@@ -15,7 +16,7 @@ app.use(cors({
     credentials: true
 }));
 
-app.use(cookieParser())
+
 
 import register from "../router/register/register_router.js"
 import login from "../router/login/login.js"
