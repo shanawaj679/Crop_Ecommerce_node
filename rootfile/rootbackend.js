@@ -18,11 +18,12 @@ app.use(cors({
 app.use(cookieParser())
 
 import register from "../router/register/register_router.js"
+import login from "../router/login/login.js"
 
 
 
 app.use("/api",register)
-
+app.use("/api",login)
 
 const PORT = 3000;
 
