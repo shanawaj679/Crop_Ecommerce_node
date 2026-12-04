@@ -1,4 +1,5 @@
 import pool from "../../config/db/db.js"
+import jwt from "jsonwebtoken"
 import bcrypt from "bcryptjs"
 async function Register_Controller(req,res){
 try{
@@ -32,6 +33,20 @@ if(existinguser.length>0){
 
 const [insertuser] = await pool.query("insert into users(name,email,password,role) values (?,?,?,?)",[name,Email,hashed_password,role])
 
+const [userjwt] =await pool.query("select id, role from users where email = ?",[Email])
+
+const token = jwt.sign(
+    {id:userjwt[0].id, role:userjwt[0].role},
+    process.env.jwtsecret,
+    {expiresIn:"1d"}
+);
+
+res.cookie("token", token, {
+  httpOnly: true,
+  sameSite: "none",
+  secure: true,
+  maxAge: 7 * 24 * 60 * 60 * 1000,
+});
 
 return res.status(200).json({message:"users account has been created"});
 }

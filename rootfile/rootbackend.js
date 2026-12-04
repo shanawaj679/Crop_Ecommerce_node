@@ -1,6 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
+import cookieParser from "cookie-parser"
 
 const app = express();
 
@@ -14,6 +15,7 @@ app.use(cors({
     credentials: true
 }));
 
+app.use(cookieParser())
 
 import register from "../router/register/register_router.js"
 
